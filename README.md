@@ -53,10 +53,10 @@ Change this before any real deploy. Remove `ui.login.defaultUsername` / `ui.logi
 Default matches Lyfre’s **NVIDIA** preset (`AiProviderCatalog.NVIDIA`):
 
 ```properties
-# NVIDIA Build — open-source chat model (Spring AI base-url has no /v1 suffix)
+# NVIDIA Build — Spring AI 2 base-url includes /v1 (openai-java client)
 spring.ai.openai.api-key=${NVIDIA_API_KEY:${OPENAI_API_KEY:}}
-spring.ai.openai.base-url=https://integrate.api.nvidia.com
-spring.ai.openai.chat.options.model=meta/llama-3.1-8b-instruct
+spring.ai.openai.base-url=https://integrate.api.nvidia.com/v1
+spring.ai.openai.chat.options.model=mistralai/mistral-large-4-1t-a52b
 spring.ai.openai.chat.options.max-tokens=4096
 spring.ai.model.embedding=none
 

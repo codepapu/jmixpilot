@@ -34,6 +34,9 @@ webpack.generated.js
 compile.log
 *.log
 
+# Local secrets (NVIDIA / OpenAI keys) — never commit
+src/main/resources/application-local.properties
+
 # Semgrep bulky dumps (keep SUMMARY.md + README.md only)
 /reports/semgrep/semgrep-report.json
 /reports/semgrep/semgrep-report.txt

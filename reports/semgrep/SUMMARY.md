@@ -1,6 +1,6 @@
 # Semgrep scan report — JmixPilot
 
-- **When (UTC):** 2026-11-30 09:11:02
+- **When (UTC):** 2026-11-30 09:15:37
 - **Config:** `.semgrep/`
 - **Targets:** `src/`, `build.gradle`, `settings.gradle`, `gradle.properties`
 - **Total findings:** 0

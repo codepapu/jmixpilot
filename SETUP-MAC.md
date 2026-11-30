@@ -144,8 +144,11 @@ Default provider matches **Lyfre NVIDIA**: open-source `openai/gpt-oss-20b` via 
 ### Set an API key (shell)
 
 ```bash
-# NVIDIA Build (default) — get a key on https://build.nvidia.com for openai/gpt-oss-20b
+# NVIDIA Build (default) — get a key on https://build.nvidia.com
 export NVIDIA_API_KEY="nvapi-..."
+# Or paste into gitignored: src/main/resources/application-local.properties
+#   spring.ai.openai.api-key=nvapi-...
+
 
 # Or Groq / OpenAI (OpenAI-compatible) — change base URL / model in application.properties
 # export GROQ_API_KEY="gsk_..."
@@ -159,10 +162,10 @@ Add to `~/.zshrc` if you want it permanent (never commit keys).
 File: `src/main/resources/application.properties`
 
 ```properties
-# Lyfre NVIDIA preset (Spring AI: base-url without /v1; max-tokens required)
+# Lyfre NVIDIA preset (Spring AI 2: base-url includes /v1; max-tokens required)
 spring.ai.openai.api-key=${NVIDIA_API_KEY:${OPENAI_API_KEY:}}
-spring.ai.openai.base-url=${JMIXPILOT_AI_BASE_URL:https://integrate.api.nvidia.com}
-spring.ai.openai.chat.options.model=${JMIXPILOT_AI_MODEL:meta/llama-3.1-8b-instruct}
+spring.ai.openai.base-url=${JMIXPILOT_AI_BASE_URL:https://integrate.api.nvidia.com/v1}
+spring.ai.openai.chat.options.model=${JMIXPILOT_AI_MODEL:mistralai/mistral-large-4-1t-a52b}
 spring.ai.openai.chat.options.max-tokens=${JMIXPILOT_AI_MAX_TOKENS:4096}
 spring.ai.model.embedding=none
 
