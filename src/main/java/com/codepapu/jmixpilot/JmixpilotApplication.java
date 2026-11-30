@@ -1,6 +1,7 @@
 package com.codepapu.jmixpilot;
 
 import com.google.common.base.Strings;
+import com.vaadin.flow.component.dependency.JsModule;
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
 import com.vaadin.flow.component.page.Push;
@@ -22,10 +23,11 @@ import org.springframework.core.env.Environment;
 import javax.sql.DataSource;
 
 @Push
+@JsModule("./icons/jmixpilot-icons.js")
 @StyleSheet(Aura.STYLESHEET)
 @StyleSheet(JmixAura.STYLESHEET)
 @StyleSheet("themes/jmixpilot-aura/styles.css")
-@PWA(name = "Jmixpilot", shortName = "Jmixpilot", offline = false)
+@PWA(name = "JmixPilot", shortName = "JmixPilot", offline = false)
 @SpringBootApplication
 public class JmixpilotApplication implements AppShellConfigurator {
 

@@ -4,16 +4,30 @@
     <actions>
         <action id="logoutAction" text="msg:///actions.logout.text" type="logout"/>
     </actions>
-    <appLayout classNames="jmix-main-view-app-layout">
+    <appLayout classNames="jmix-main-view-app-layout jpilot-shell">
         <navigationBar>
-            <header id="header" classNames="jmix-main-view-header">
+            <header id="header" classNames="jmix-main-view-header jpilot-header">
                 <drawerToggle id="drawerToggle"
                               classNames="jmix-main-view-drawer-toggle"
                               ariaLabel="msg://drawerToggle.ariaLabel"/>
-                <h1 id="viewTitle" classNames="jmix-main-view-title"/>
+                <anchor id="headerBrand"
+                        href="."
+                        classNames="jpilot-header-brand"
+                        title="msg://applicationTitle.text">
+                    <image id="headerMark"
+                           classNames="jpilot-header-mark"
+                           resource="icons/jmixpilot-64.png"
+                           height="1.6rem"
+                           width="1.6rem"
+                           text="msg://brand.mark"/>
+                    <span id="headerBrandText"
+                          classNames="jpilot-header-brand-text"
+                          text="msg://applicationTitle.text"/>
+                </anchor>
+                <h1 id="viewTitle" classNames="jmix-main-view-title jpilot-view-title"/>
 
                 <userMenu id="userMenu"
-                          themeNames="tertiary" classNames="jmix-main-view-user-menu">
+                          themeNames="tertiary" classNames="jmix-main-view-user-menu jpilot-user-menu">
                     <items>
                         <separator/>
                         <actionItem id="substituteUserMenuItem"
@@ -41,6 +55,10 @@
                      ariaLabel="msg://navigation.ariaLabel">
                     <listMenu id="menu" themeNames="toggle-reverse"/>
                 </nav>
+                <footer id="appFooter" classNames="jpilot-app-footer">
+                    <span id="footerProduct" text="msg://footer.product"/>
+                    <span id="footerHint" text="msg://footer.hint"/>
+                </footer>
             </section>
         </drawerLayout>
         <initialLayout id="initialLayout" classNames="jmix-initial-layout jpilot-copilot-home">
@@ -50,6 +68,12 @@
                   padding="true"
                   alignItems="CENTER"
                   classNames="jpilot-copilot-home-content">
+                <image id="copilotHomeMark"
+                       classNames="jpilot-copilot-home-mark"
+                       resource="icons/jmixpilot-128.png"
+                       height="3.5rem"
+                       width="3.5rem"
+                       text="msg://brand.mark"/>
                 <h1 id="copilotHomeTitle"
                     text="msg://copilotHome.title"
                     classNames="jpilot-copilot-home-title"/>

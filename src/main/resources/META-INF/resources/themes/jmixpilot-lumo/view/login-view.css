@@ -1,5 +1,29 @@
-/* Predefined styles for the LoginView */
+/* Login — Lyfre-sharp brand shell */
 
 .jmix-login-main-layout {
-  background-color: var(--lumo-shade-5pct);
+    justify-content: center !important;
+    align-items: center !important;
+    background: var(--jpilot-canvas, #fff);
+}
+
+.jpilot-login-shell {
+    width: min(24rem, calc(100% - 2rem));
+    margin-inline: auto;
+    align-items: center;
+}
+
+.jpilot-login-form,
+.jmix-login-main-layout jmix-login-form {
+    width: 100% !important;
+    max-width: 24rem;
+    align-self: stretch;
+}
+
+.jmix-login-main-layout jmix-login-form::part(form) {
+    --vaadin-login-form-border-radius: 0;
+    --vaadin-login-form-background: var(--jpilot-surface, #fff);
+    box-shadow: none;
+    border: 1px solid var(--jpilot-line, #e8e8e8);
+    width: 100%;
+    box-sizing: border-box;
 }

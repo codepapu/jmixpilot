@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Readiness of the JmixCopilot LLM provider for UI empty / disabled states.
+ * Readiness of the JmixPilot LLM provider for UI empty / disabled states.
  * Never exposes key values.
  *
  * @author code.papu

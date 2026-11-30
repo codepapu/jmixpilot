@@ -3,18 +3,48 @@
       focusComponent="login"
       title="msg://LoginView.title">
     <layout justifyContent="CENTER" alignItems="CENTER" classNames="jmix-login-main-layout">
-        <loginForm id="login"
-                   forgotPasswordButtonVisible="false">
-            <form title="msg://loginForm.headerTitle"
-                  username="msg://loginForm.username"
-                  password="msg://loginForm.password"
-                  rememberMe="msg://loginForm.rememberMe"
-                  submit="msg://loginForm.submit"
-                  forgotPassword="msg://loginForm.forgotPassword"/>
-            <errorMessage title="msg://loginForm.errorTitle"
-                          message="msg://loginForm.badCredentials"
-                          username="msg://loginForm.errorUsername"
-                          password="msg://loginForm.errorPassword"/>
-        </loginForm>
+        <vbox id="loginShell"
+              classNames="jpilot-login-shell"
+              spacing="false"
+              padding="false"
+              alignItems="CENTER">
+            <vbox id="loginBrand"
+                  classNames="jpilot-login-brand"
+                  spacing="false"
+                  padding="false"
+                  alignItems="CENTER"
+                  width="100%">
+                <image id="loginMark"
+                       classNames="jpilot-login-mark"
+                       resource="icons/jmixpilot-128.png"
+                       height="2.75rem"
+                       width="2.75rem"
+                       text="msg://loginForm.mark"/>
+                <h1 id="loginTitle"
+                    classNames="jpilot-login-title"
+                    text="msg://loginForm.headerTitle"/>
+                <span id="loginSubtitle"
+                      classNames="jpilot-login-subtitle"
+                      text="msg://loginForm.subtitle"/>
+            </vbox>
+            <loginForm id="login"
+                       classNames="jpilot-login-form"
+                       width="100%"
+                       forgotPasswordButtonVisible="false">
+                <form title="msg://loginForm.formTitle"
+                      username="msg://loginForm.username"
+                      password="msg://loginForm.password"
+                      rememberMe="msg://loginForm.rememberMe"
+                      submit="msg://loginForm.submit"
+                      forgotPassword="msg://loginForm.forgotPassword"/>
+                <errorMessage title="msg://loginForm.errorTitle"
+                              message="msg://loginForm.badCredentials"
+                              username="msg://loginForm.errorUsername"
+                              password="msg://loginForm.errorPassword"/>
+            </loginForm>
+            <span id="loginFooter"
+                  classNames="jpilot-login-footer"
+                  text="msg://loginForm.footer"/>
+        </vbox>
     </layout>
 </view>

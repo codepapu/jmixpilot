@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
  * Spring AI may still expose a {@code ChatClient.Builder} with an empty key;
  * without this gate AI Tools would enable the composer and fail on send.
  * With {@code isConfigured() == false}, the hub disables input and shows the
- * JmixCopilot unavailable message.
+ * JmixPilot unavailable message.
  *
  * @author code.papu
  */
