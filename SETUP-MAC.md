@@ -139,15 +139,17 @@ Change these before any real deployment. Remove `ui.login.defaultUsername` / `ui
 ## 6. Configure AI chat (optional but needed for AI Tools)
 
 JmixPilot already includes the free **AI Tools** add-on + Spring AI OpenAI starter.
+Default provider matches **Lyfre NVIDIA**: open-source `openai/gpt-oss-20b` via NVIDIA Build.
 
 ### Set an API key (shell)
 
 ```bash
-# OpenAI
-export OPENAI_API_KEY="sk-..."
+# NVIDIA Build (default) — get a key on https://build.nvidia.com for openai/gpt-oss-20b
+export NVIDIA_API_KEY="nvapi-..."
 
-# Or Groq (OpenAI-compatible) — also set base URL in application.properties
-export GROQ_API_KEY="gsk_..."
+# Or Groq / OpenAI (OpenAI-compatible) — change base URL / model in application.properties
+# export GROQ_API_KEY="gsk_..."
+# export OPENAI_API_KEY="sk-..."
 ```
 
 Add to `~/.zshrc` if you want it permanent (never commit keys).
@@ -157,8 +159,12 @@ Add to `~/.zshrc` if you want it permanent (never commit keys).
 File: `src/main/resources/application.properties`
 
 ```properties
-spring.ai.openai.api-key=${OPENAI_API_KEY:}
-spring.ai.openai.chat.options.model=${JMIXPILOT_AI_MODEL:gpt-4o-mini}
+# Lyfre NVIDIA preset (Spring AI: base-url without /v1; max-tokens required)
+spring.ai.openai.api-key=${NVIDIA_API_KEY:${OPENAI_API_KEY:}}
+spring.ai.openai.base-url=${JMIXPILOT_AI_BASE_URL:https://integrate.api.nvidia.com}
+spring.ai.openai.chat.options.model=${JMIXPILOT_AI_MODEL:meta/llama-3.1-8b-instruct}
+spring.ai.openai.chat.options.max-tokens=${JMIXPILOT_AI_MAX_TOKENS:4096}
+spring.ai.model.embedding=none
 
 # Groq example (uncomment + use GROQ_API_KEY):
 # spring.ai.openai.base-url=https://api.groq.com/openai
@@ -218,7 +224,7 @@ curl -fsSL https://github.com/jmix-framework/jmix-cli/releases/latest/download/i
 - [ ] `./gradlew bootRun` → login works
 - [ ] `./scripts/git/semgrep-gate.sh` → 0 findings (before push)
 - [ ] Application → Notes list loads (seed notes present)
-- [ ] `OPENAI_API_KEY` (or Groq) set for AI
+- [ ] `NVIDIA_API_KEY` set for AI (or Groq/OpenAI with matching props)
 - [ ] AI → Chats menu visible; ask about OPEN Notes
 
 ---
@@ -244,6 +250,6 @@ curl -fsSL https://github.com/jmix-framework/jmix-cli/releases/latest/download/i
 | Wrong Java version | `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` |
 | Gradle sync forever | Check network; **File → Invalidate Caches**; `./gradlew --stop` |
 | Port 8080 in use | Quit other apps on 8080, or change `server.port` in `application.properties` |
-| Chat not answering | Set `OPENAI_API_KEY`; check role `aitools-chat-user`; restart app |
+| Chat not answering | Set `NVIDIA_API_KEY`; check role `aitools-chat-user`; restart app |
 | Studio add-ons greyed out | Paste full key in Studio; also set `~/.gradle/gradle.properties` |
 | `premiumRepoUser` unknown | Run the license commands in §3A; reopen project / Gradle sync |

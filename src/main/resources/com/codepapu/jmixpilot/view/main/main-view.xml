@@ -43,17 +43,30 @@
                 </nav>
             </section>
         </drawerLayout>
-        <initialLayout id="initialLayout" classNames="jmix-initial-layout">
-            <div classNames="jmix-initial-layout-content">
-                <h1 text="msg://applicationTitle.text"
-                    classNames="jmix-initial-layout-title"/>
-                <image resource="public/images/logo.png"
-                       classNames="jmix-initial-layout-logo"/>
-            </div>
-            <!--
-                This is the work area - central part of the view.
-                Put your components here.
-            -->
+        <initialLayout id="initialLayout" classNames="jmix-initial-layout jpilot-copilot-home">
+            <vbox id="copilotHome"
+                  width="100%"
+                  spacing="true"
+                  padding="true"
+                  alignItems="CENTER"
+                  classNames="jpilot-copilot-home-content">
+                <h1 id="copilotHomeTitle"
+                    text="msg://copilotHome.title"
+                    classNames="jpilot-copilot-home-title"/>
+                <span id="copilotHomeSubtitle"
+                      text="msg://copilotHome.subtitle"
+                      classNames="jpilot-copilot-home-subtitle"/>
+                <span id="copilotProviderStatus"
+                      classNames="jpilot-copilot-provider-status"
+                      text=""/>
+                <button id="openChatBtn"
+                        text="msg://copilotHome.openChat"
+                        themeNames="primary"
+                        classNames="jpilot-copilot-home-cta"/>
+                <span id="copilotHomeHint"
+                      text="msg://copilotHome.sampleHint"
+                      classNames="jpilot-copilot-home-hint"/>
+            </vbox>
         </initialLayout>
     </appLayout>
 </mainView>

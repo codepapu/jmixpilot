@@ -23,9 +23,10 @@ See **[SETUP-MAC.md](./SETUP-MAC.md)** — JDK, IntelliJ, Jmix Studio, subscript
 3. Paste your **Jmix subscription key** in Studio only  
    `IntelliJ → Settings → Jmix → Subscription`  
    Do **not** commit the key to git.
-4. Optional LLM key for AI Tools chat (env var):
+4. Optional LLM key for AI Tools chat (env var) — default provider is **NVIDIA** (Lyfre parity):
    ```bash
-   export OPENAI_API_KEY=...   # or Groq / OpenRouter key with matching base URL
+   export NVIDIA_API_KEY=...   # build.nvidia.com key; model openai/gpt-oss-20b
+   # or: OPENAI_API_KEY / Groq with matching base URL (see below)
    ```
 
 ## Run
@@ -49,12 +50,15 @@ Change this before any real deploy. Remove `ui.login.defaultUsername` / `ui.logi
 
 ## AI model config (example)
 
-In `src/main/resources/application.properties` (or env):
+Default matches Lyfre’s **NVIDIA** preset (`AiProviderCatalog.NVIDIA`):
 
 ```properties
-# OpenAI
-spring.ai.openai.api-key=${OPENAI_API_KEY:}
-spring.ai.openai.chat.options.model=gpt-4o-mini
+# NVIDIA Build — open-source chat model (Spring AI base-url has no /v1 suffix)
+spring.ai.openai.api-key=${NVIDIA_API_KEY:${OPENAI_API_KEY:}}
+spring.ai.openai.base-url=https://integrate.api.nvidia.com
+spring.ai.openai.chat.options.model=meta/llama-3.1-8b-instruct
+spring.ai.openai.chat.options.max-tokens=4096
+spring.ai.model.embedding=none
 
 # Or OpenAI-compatible (Groq example):
 # spring.ai.openai.base-url=https://api.groq.com/openai
@@ -63,7 +67,7 @@ spring.ai.openai.chat.options.model=gpt-4o-mini
 
 ## AI Tools smoke
 
-1. `export OPENAI_API_KEY=...` (or configure Groq base URL + key)
+1. `export NVIDIA_API_KEY=...` (from [build.nvidia.com](https://build.nvidia.com) for `openai/gpt-oss-20b`)
 2. `./gradlew bootRun` → http://localhost:8080 → `admin` / `admin`
 3. Menu **AI → Chats** (role `aitools-chat-user` is seeded for admin)
 4. Ask: *How many Notes are OPEN?* (seed data includes sample Notes)
@@ -74,7 +78,7 @@ Domain entity **Notes** is under Application → Notes.
 
 1. ✅ Jmix shell (`jmixpilot`)
 2. ✅ Notes domain entity + AI Tools chat role seed
-3. ⬜ LLM key + live chat smoke (needs `OPENAI_API_KEY`)
+3. ⬜ LLM key + live chat smoke (needs `NVIDIA_API_KEY`)
 4. ⬜ Custom read tools + forms-first writes
 5. ⬜ Separate `lyfre-ai-service` microservice (SSE chat API)
 6. ⬜ Optional RAG (OpenSearch / DocAI patterns)

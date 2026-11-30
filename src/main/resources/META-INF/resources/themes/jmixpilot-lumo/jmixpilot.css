@@ -1,1 +1,90 @@
-/* Define your styles here */
+/* JmixCopilot shell + AI Tools hub polish (Aura / Lumo — no React/Tailwind port) */
+
+/* --- Home empty state --- */
+.jpilot-copilot-home {
+    justify-content: center;
+    align-items: center;
+}
+
+.jpilot-copilot-home-content {
+    max-width: 36rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.jpilot-copilot-home-title {
+    margin: 0;
+    font-size: var(--lumo-font-size-xxl);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--lumo-header-text-color);
+}
+
+.jpilot-copilot-home-subtitle {
+    color: var(--lumo-secondary-text-color);
+    font-size: var(--lumo-font-size-m);
+    line-height: var(--lumo-line-height-m);
+}
+
+.jpilot-copilot-provider-status {
+    display: inline-block;
+    margin-top: var(--lumo-space-s);
+    padding: var(--lumo-space-xs) var(--lumo-space-m);
+    border-radius: var(--lumo-border-radius-m);
+    font-size: var(--lumo-font-size-s);
+    line-height: var(--lumo-line-height-s);
+}
+
+.jpilot-copilot-provider-ready {
+    background: color-mix(in srgb, var(--lumo-success-color) 14%, transparent);
+    color: var(--lumo-success-text-color);
+}
+
+.jpilot-copilot-provider-blocked {
+    background: color-mix(in srgb, var(--lumo-warning-color) 18%, transparent);
+    color: var(--lumo-body-text-color);
+}
+
+.jpilot-copilot-home-cta {
+    margin-top: var(--lumo-space-m);
+}
+
+.jpilot-copilot-home-hint {
+    color: var(--lumo-tertiary-text-color);
+    font-size: var(--lumo-font-size-s);
+}
+
+/* --- AI Tools hub density (framework classNames) --- */
+.ai-chat-hub .chat-hub-heading {
+    gap: var(--lumo-space-xs);
+    padding-top: var(--lumo-space-l);
+}
+
+.ai-chat-hub .chat-hub-title {
+    margin: 0;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.ai-chat-hub .chat-hub-subtitle {
+    color: var(--lumo-secondary-text-color);
+    text-align: center;
+    max-width: 32rem;
+}
+
+.ai-chat-hub .chat-hub-input {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.ai-chat-hub .chat-hub-history-empty,
+.ai-chat-hub .chat-hub-section-heading {
+    color: var(--lumo-secondary-text-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jpilot-copilot-home-content,
+    .ai-chat-hub .chat-hub-heading {
+        transition: none;
+    }
+}

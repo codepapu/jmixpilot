@@ -10,6 +10,8 @@
     <include file="/io/jmix/data/liquibase/changelog.xml"/>
     <include file="/io/jmix/flowuidata/liquibase/changelog.xml"/>
     <include file="/io/jmix/securitydata/liquibase/changelog.xml"/>
+    <!-- AI Tools conversation / message tables (current-user history) -->
+    <include file="/io/jmix/aitoolsflowuidata/liquibase/changelog.xml"/>
 
     <includeAll path="/com/codepapu/jmixpilot/liquibase/changelog"/>
 

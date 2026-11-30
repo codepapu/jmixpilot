@@ -46,6 +46,7 @@ ERROR = security / architecture. WARNING = style. Gate fails on **both**.
 |------|----------|---------------|---------|
 | `jmixpilot.secret-openai-api-key` | ERROR | secrets / security | `sk-…` in scanned files |
 | `jmixpilot.secret-groq-api-key` | ERROR | secrets / security | `gsk_…` |
+| `jmixpilot.secret-nvidia-api-key` | ERROR | secrets / security | `nvapi-…` |
 | `jmixpilot.secret-premium-repo-pass` | ERROR | secrets-and-license | `premiumRepoPass=…` in project |
 | `jmixpilot.secret-jmix-license-inline` | ERROR | secrets-and-license | `12digit-key` shape |
 | `jmixpilot.java-log-credentials` | ERROR | security | Logging auth headers / passwords |

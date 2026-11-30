@@ -22,6 +22,13 @@ rules:
       Looks like a real Groq API key (gsk_…). Use GROQ_API_KEY env — never commit.
     pattern-regex: gsk_[A-Za-z0-9]{20,}
 
+  - id: jmixpilot.secret-nvidia-api-key
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Looks like a real NVIDIA API key (nvapi-…). Use NVIDIA_API_KEY env — never commit.
+    pattern-regex: nvapi-[A-Za-z0-9_\-]{20,}
+
   - id: jmixpilot.secret-premium-repo-pass
     languages: [generic]
     severity: ERROR
@@ -163,8 +170,8 @@ rules:
     languages: [generic]
     severity: ERROR
     message: >-
-      application.properties must use ${OPENAI_API_KEY:} (or similar), not a
-      literal API key value.
+      application.properties must use ${NVIDIA_API_KEY:} / ${OPENAI_API_KEY:}
+      (or similar), not a literal API key value.
     pattern-regex: (?i)spring\.ai\.openai\.api-key\s*=\s*(?!\$\{)(\S+)
     paths:
       include:
