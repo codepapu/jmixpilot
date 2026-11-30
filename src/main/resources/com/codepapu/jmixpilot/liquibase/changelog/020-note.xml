@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        logicalFilePath="com/codepapu/jmixpilot/liquibase/changelog/020-note.xml">
+
+    <changeSet id="1" author="code.papu">
+        <createTable tableName="JPILOT_NOTE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="TITLE" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BODY" type="varchar(4000)"/>
+            <column name="STATUS" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="CREATED_AT" type="datetime"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="code.papu">
+        <insert tableName="JPILOT_NOTE" dbms="postgresql, mssql, hsqldb, h2">
+            <column name="ID" value="a1000000-0000-4000-8000-000000000001"/>
+            <column name="VERSION" value="1"/>
+            <column name="TITLE" value="Welcome to JmixPilot"/>
+            <column name="BODY" value="First domain note for AI Tools smoke tests."/>
+            <column name="STATUS" value="OPEN"/>
+            <column name="CREATED_AT" valueDate="2026-11-30T12:00:00"/>
+        </insert>
+        <insert tableName="JPILOT_NOTE" dbms="postgresql, mssql, hsqldb, h2">
+            <column name="ID" value="a1000000-0000-4000-8000-000000000002"/>
+            <column name="VERSION" value="1"/>
+            <column name="TITLE" value="Draft ideas"/>
+            <column name="BODY" value="Capture ideas before they are OPEN."/>
+            <column name="STATUS" value="DRAFT"/>
+            <column name="CREATED_AT" valueDate="2026-11-30T12:05:00"/>
+        </insert>
+        <insert tableName="JPILOT_NOTE" dbms="oracle, mysql, mariadb">
+            <column name="ID" value="a1000000000040008000000000000001"/>
+            <column name="VERSION" value="1"/>
+            <column name="TITLE" value="Welcome to JmixPilot"/>
+            <column name="BODY" value="First domain note for AI Tools smoke tests."/>
+            <column name="STATUS" value="OPEN"/>
+        </insert>
+        <insert tableName="JPILOT_NOTE" dbms="oracle, mysql, mariadb">
+            <column name="ID" value="a1000000000040008000000000000002"/>
+            <column name="VERSION" value="1"/>
+            <column name="TITLE" value="Draft ideas"/>
+            <column name="BODY" value="Capture ideas before they are OPEN."/>
+            <column name="STATUS" value="DRAFT"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

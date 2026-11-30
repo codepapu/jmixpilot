@@ -1,0 +1,171 @@
+# JmixPilot Semgrep rules (OSS — no account / token).
+# Mirrors workspace .cursor/rules/*.mdc. Gate fails on any finding.
+# Run from this repo: ./scripts/git/semgrep-gate.sh
+# Targets: scripts/git/semgrep-targets.sh (src/, Gradle files).
+
+rules:
+
+  # --- Secrets (secrets-and-license, jmixpilot-security)
+
+  - id: jmixpilot.secret-openai-api-key
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Looks like a real OpenAI API key. Use OPENAI_API_KEY env / Spring property
+      placeholders — never commit the key.
+    pattern-regex: sk-[A-Za-z0-9_\-]{20,}
+
+  - id: jmixpilot.secret-groq-api-key
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Looks like a real Groq API key (gsk_…). Use GROQ_API_KEY env — never commit.
+    pattern-regex: gsk_[A-Za-z0-9]{20,}
+
+  - id: jmixpilot.secret-premium-repo-pass
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      premiumRepoPass / subscription secret belongs in ~/.gradle/gradle.properties
+      only — never in the project tree.
+    pattern-regex: (?i)premiumRepoPass\s*=\s*\S+
+    paths:
+      exclude:
+        - "**/SETUP-MAC.md"
+
+  - id: jmixpilot.secret-jmix-license-inline
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Looks like a Jmix subscription key (NNNNNNNNNNNN-XXXXXXXX). Keep it in
+      Studio + ~/.gradle/gradle.properties — not in tracked project files.
+    pattern-regex: \b\d{12}-[A-Za-z0-9]{8,}\b
+    paths:
+      exclude:
+        - "**/SETUP-MAC.md"
+        - "**/.cursor/**"
+        - "**/AGENTS.md"
+        - "**/docs/**"
+        - "**/JMIX-AI-PLATFORM-RESEARCH.txt"
+        - "**/reports/**"
+
+  # --- Security / AuthZ
+
+  - id: jmixpilot.java-log-credentials
+    languages: [java]
+    severity: ERROR
+    message: >-
+      Never log Authorization / Cookie / CSRF / API key values. Log a redacted
+      marker or user subject instead (jmixpilot-security).
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern: $LOG.$LEVEL(..., $REQ.getHeader($HEADER), ...)
+              - metavariable-regex:
+                  metavariable: $HEADER
+                  regex: (?i)"(authorization|cookie|x-csrf-token|set-cookie)"
+          - pattern: $LOG.$LEVEL(..., $X.getPassword(), ...)
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: ^(log|LOG|logger|LOGGER)$
+      - metavariable-regex:
+          metavariable: $LEVEL
+          regex: ^(trace|debug|info|warn|error)$
+    paths:
+      include:
+        - "**/*.java"
+      exclude:
+        - "**/test/**"
+        - "**/src/test/**"
+
+  - id: jmixpilot.java-role-literal-outside-security
+    languages: [java]
+    severity: ERROR
+    message: >-
+      Role-name / role-code string checks belong in security/ (@ResourceRole
+      homes), not scattered across views or tools (jmixpilot-no-hardcoded-authz).
+    pattern-either:
+      - pattern: '"system-full-access"'
+      - pattern: '"ui-minimal"'
+      - pattern: '"aitools-chat-user"'
+      - pattern: '"Administrator"'
+    paths:
+      include:
+        - "**/src/main/java/**/*.java"
+      exclude:
+        - "**/security/**"
+
+  - id: jmixpilot.java-liferay-import
+    languages: [java]
+    severity: ERROR
+    message: >-
+      Do not import Liferay / portal-kernel types into jmixpilot. Port behaviour,
+      not OSGi APIs (lyfre-to-jmix-port).
+    pattern-either:
+      - pattern: import com.liferay.$X;
+      - pattern: import com.liferay.$X.$Y;
+      - pattern: import com.liferay.$X.$Y.$Z;
+      - pattern: import com.liferay.$X.$Y.$Z.$W;
+      - pattern: import com.liferay.portal.$X;
+      - pattern: import com.liferay.portal.$X.$Y;
+    paths:
+      include:
+        - "**/*.java"
+
+  # --- Style / Java form (jmixpilot-java21, jmixpilot-code-style)
+
+  - id: jmixpilot.java-system-out
+    languages: [java]
+    severity: WARNING
+    message: >-
+      Use slf4j Logger — never System.out / System.err / printStackTrace.
+    pattern-either:
+      - pattern: System.out.$M(...)
+      - pattern: System.err.$M(...)
+      - pattern: $E.printStackTrace()
+    paths:
+      include:
+        - "**/src/main/**/*.java"
+
+  - id: jmixpilot.java-empty-catch
+    languages: [java]
+    severity: WARNING
+    message: >-
+      Empty catch needs a one-line reason comment, or real handling. Broad
+      Exception/Throwable catches must not be empty (jmixpilot-code-style).
+    patterns:
+      - pattern: |
+          try {
+            ...
+          } catch ($TYPE $E) {
+          }
+      - metavariable-regex:
+          metavariable: $TYPE
+          regex: ^(Exception|Throwable|RuntimeException)$
+    paths:
+      include:
+        - "**/src/main/**/*.java"
+
+  - id: jmixpilot.java-collectors-to-list
+    languages: [java]
+    severity: WARNING
+    message: >-
+      Prefer .toList() over collect(Collectors.toList()) when the list is not
+      mutated later (jmixpilot-java21).
+    pattern: $STREAM.collect(Collectors.toList())
+    paths:
+      include:
+        - "**/src/main/**/*.java"
+
+  # --- Config / wire
+
+  - id: jmixpilot.properties-hardcoded-openai-key
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      application.properties must use ${OPENAI_API_KEY:} (or similar), not a
+      literal API key value.
+    pattern-regex: (?i)spring\.ai\.openai\.api-key\s*=\s*(?!\$\{)(\S+)
+    paths:
+      include:
+        - "**/*.properties"

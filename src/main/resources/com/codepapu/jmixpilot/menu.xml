@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.codepapu.jmixpilot/menu.application.title" opened="true">
+        <item view="jpilot_Note.list" title="msg://com.codepapu.jmixpilot.view.note/NoteListView.title"/>
+        <item view="jpilot_User.list" title="msg://com.codepapu.jmixpilot.view.user/UserListView.title"/>
+    </menu>
+
+</menu-config>
