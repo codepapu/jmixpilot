@@ -1,5 +1,6 @@
-# Copy to application-local.properties (gitignored) and paste your key:
+# Copy to application-local.properties (gitignored) and set your key:
 #   cp src/main/resources/application-local.properties.example \
 #      src/main/resources/application-local.properties
 #
-spring.ai.openai.api-key=nvapi-YOUR_KEY_HERE
+# Then replace the empty value with your NVIDIA Build key (never commit that file).
+spring.ai.openai.api-key=${NVIDIA_API_KEY:}
